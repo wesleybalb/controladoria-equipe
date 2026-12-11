@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Controladoria jurídica</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <h1>Controladoria jurídica</h1>
+  <div id="quem" class="nota"></div>
+  <button type="button" id="sair" hidden>Sair</button>
+</header>
+
+<main>
+  <section id="tela-entrar" class="cartao centro" hidden>
+    <h2>Entrar</h2>
+    <p class="nota">Acesso restrito à gestão e à controladoria.</p>
+    <p id="entrar-microsoft-caixa"><button type="button" id="entrar-microsoft">Entrar com a conta Microsoft institucional</button></p>
+    <form id="entrar-email" hidden>
+      <p><input id="email" type="email" autocomplete="email" placeholder="seu e-mail institucional" aria-label="E-mail" required>
+        <button type="submit">Receber código</button></p>
+    </form>
+    <form id="entrar-codigo" hidden>
+      <p><input id="codigo" inputmode="numeric" autocomplete="one-time-code" placeholder="código recebido" aria-label="Código" required>
+        <button type="submit">Entrar</button></p>
+    </form>
+    <p class="nota" id="entrar-msg"></p>
+  </section>
+
+  <section id="tela-negado" class="cartao centro" hidden>
+    <h2>Acesso não liberado</h2>
+    <p>Esta conta ainda não tem acesso à visão da controladoria. Peça a liberação ao administrador.</p>
+  </section>
+
+  <div id="tela-dados" hidden>
+    <div id="parada" class="aviso" hidden>A última leitura tem mais de 1 hora: a coleta pode estar parada.</div>
+    <section class="kpis" aria-label="Filas da equipe na última leitura">
+      <div class="cartao kpi"><div class="rotulo">Última leitura</div><div class="valor pequeno" id="ultima">—</div></div>
+      <div class="cartao kpi"><div class="rotulo">Abertas</div><div class="valor" id="abertas">—</div></div>
+      <div class="cartao kpi"><div class="rotulo">No prazo (até 24 h úteis)</div><div class="valor ok" id="no-prazo">—</div></div>
+      <div class="cartao kpi"><div class="rotulo">Atenção (24 a 48 h)</div><div class="valor atencao" id="atencao">—</div></div>
+      <div class="cartao kpi"><div class="rotulo">Atrasadas (mais de 48 h)</div><div class="valor falha" id="atrasadas">—</div></div>
+    </section>
+    <section class="cartao">
+      <h2>Por pessoa (clique para ver a fila)</h2>
+      <div class="rolagem"><table>
+        <thead><tr><th>Pessoa</th><th class="num">Abertas</th><th class="num">Atenção</th><th class="num">Atrasadas</th>
+          <th class="num">Prazo do Fluig vencido</th><th class="num">Maior espera</th><th>Faixas</th></tr></thead>
+        <tbody id="t-pessoas"></tbody></table></div>
+    </section>
+    <section class="cartao" id="detalhe" hidden>
+      <h2>Fila de <span id="detalhe-nome"></span> (clique numa solicitação para ver o histórico)</h2>
+      <div class="rolagem"><table>
+        <thead><tr><th>Nº</th><th>Processo</th><th>Etapa</th><th>Atribuída em</th><th class="num">Horas úteis</th><th>Faixa</th><th>Prazo do Fluig</th></tr></thead>
+        <tbody id="t-tarefas"></tbody></table></div>
+      <div id="g-pessoa" class="grafico"></div>
+      <div id="historico" hidden>
+        <h2>Histórico da solicitação <span id="historico-numero"></span></h2>
+        <div class="rolagem"><table>
+          <thead><tr><th>Com</th><th>Etapa</th><th>Desde</th><th>Visto por último</th><th>Situação</th></tr></thead>
+          <tbody id="t-passagens"></tbody></table></div>
+      </div>
+    </section>
+    <section class="cartao"><h2>Abertas e atrasadas da equipe (últimos 30 dias)</h2><div id="g-equipe" class="grafico"></div></section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+  integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
+  crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

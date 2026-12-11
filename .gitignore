@@ -1,0 +1,13 @@
+.env
+.env.*
+*.csv
+*.xlsx
+*.json
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.docx
+__pycache__/
+.pytest_cache/
+.venv/
